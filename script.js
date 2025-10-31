@@ -36,10 +36,14 @@
   }
 
   Product.prototype.getDiscountPrice = function (perc) {
-    var discAmnt = (this.price * perc) / 100;
-    var finalPrice = this.price - discAmnt;
+    var prodPrice = this.getProductPrice();
+    // console.log(prodPrice);
+    var discAmnt = (prodPrice * perc) / 100;
+    var finalPrice = prodPrice - discAmnt;
 
-    console.log(`${this.name} discounted price (${price}% off): ${finalPrice}`);
+    console.log(
+      `${this.name} discounted price (${prodPrice}% off): ${finalPrice}`
+    );
     return finalPrice;
   };
 
@@ -73,7 +77,8 @@
 
     var products = [p1, p2, p3, p4];
 
-    var prices = products.map((prod) => p1.getProductPrice.call(prod));
+    var prices = products.map((prod) => prod.getProductPrice.call(prod));
+    console.log(prices);
 
     var maxPrice = Math.max.apply(null, prices);
 
@@ -83,6 +88,8 @@
       heading.style.color = "blue";
       document.body.insertBefore(heading, document.body.firstChild);
     }
+
+    p1.getDiscountPrice(10);
 
     var showMaxPrice = showMessage.bind(
       null,
